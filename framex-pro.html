@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Framex Pro</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#F7F6F2;
+  --bg2:#EFEDE7;
+  --bg3:#E8E5DD;
+  --dark:#141412;
+  --dark2:#1F1E1B;
+  --dark3:#2A2926;
+  --accent:#FF4D1C;
+  --accent2:#FF7A52;
+  --text:#141412;
+  --text2:#6B6860;
+  --text3:#9A9890;
+  --border:rgba(20,20,18,0.1);
+  --border2:rgba(20,20,18,0.06);
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-weight:300;overflow-x:hidden;}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.2rem 3.5rem;
+  background:rgba(247,246,242,0.92);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border2);
+}
+.logo{font-family:'Syne',sans-serif;font-size:1.35rem;font-weight:800;letter-spacing:-0.02em;color:var(--dark);}
+.logo span{color:var(--accent);}
+.nav-links{display:flex;gap:2.5rem;align-items:center;}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:0.82rem;font-weight:400;letter-spacing:0.02em;transition:color 0.2s;}
+.nav-links a:hover{color:var(--dark);}
+.nav-cta{
+  background:var(--dark);color:var(--bg) !important;
+  padding:0.6rem 1.4rem;border-radius:100px;
+  font-size:0.82rem !important;font-weight:500 !important;
+  transition:background 0.2s !important;
+}
+.nav-cta:hover{background:var(--accent) !important;}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  padding:9rem 3.5rem 5rem;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:4rem;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  background:var(--dark);color:var(--bg);
+  padding:0.4rem 0.9rem;border-radius:100px;
+  font-size:0.72rem;font-weight:500;letter-spacing:0.05em;
+  margin-bottom:1.8rem;
+}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block;}
+h1{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(3rem,5vw,4.8rem);
+  font-weight:800;
+  line-height:1.0;
+  letter-spacing:-0.03em;
+  margin-bottom:1.6rem;
+  color:var(--dark);
+}
+h1 .highlight{
+  color:var(--accent);
+  font-style:italic;
+}
+.hero-sub{
+  font-size:1rem;line-height:1.75;color:var(--text2);
+  max-width:460px;margin-bottom:2.5rem;
+}
+.hero-actions{display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;}
+.btn-primary{
+  background:var(--accent);color:#fff;border:none;
+  padding:0.9rem 2rem;border-radius:100px;
+  font-family:'Inter',sans-serif;font-size:0.88rem;font-weight:500;
+  cursor:pointer;text-decoration:none;display:inline-block;
+  transition:all 0.25s;
+}
+.btn-primary:hover{background:#e03d10;transform:translateY(-1px);}
+.btn-ghost{
+  background:transparent;color:var(--dark);
+  border:1.5px solid var(--dark);
+  padding:0.9rem 2rem;border-radius:100px;
+  font-size:0.88rem;font-weight:400;
+  cursor:pointer;text-decoration:none;display:inline-block;
+  transition:all 0.25s;
+}
+.btn-ghost:hover{background:var(--dark);color:var(--bg);}
+
+/* HERO VISUAL */
+.hero-visual{position:relative;}
+.hero-card-stack{position:relative;height:460px;}
+.hcard{
+  position:absolute;
+  border-radius:20px;
+  overflow:hidden;
+}
+.hcard-main{
+  width:280px;height:340px;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  background:var(--dark2);
+  border:1px solid rgba(255,255,255,0.08);
+  z-index:3;
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;
+  gap:0.5rem;
+}
+.hcard-after{
+  width:260px;height:320px;
+  top:50%;left:55%;
+  transform:translate(-50%,-50%) rotate(6deg);
+  background:linear-gradient(145deg,#2A1A0F,#4A2E18);
+  z-index:2;
+  display:flex;align-items:center;justify-content:center;
+}
+.hcard-before{
+  width:240px;height:300px;
+  top:50%;left:44%;
+  transform:translate(-50%,-50%) rotate(-5deg);
+  background:#D5D0C8;
+  z-index:1;
+  display:flex;align-items:center;justify-content:center;
+}
+.card-label{
+  position:absolute;top:12px;left:12px;
+  font-size:0.62rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;
+  padding:0.25rem 0.65rem;border-radius:100px;
+}
+.label-before{background:rgba(0,0,0,0.12);color:#666;}
+.label-after{background:var(--accent);color:#fff;}
+.big-emoji{font-size:4rem;line-height:1;}
+.improvement-tag{
+  background:rgba(255,77,28,0.12);
+  color:var(--accent);
+  font-size:0.7rem;font-weight:600;
+  padding:0.3rem 0.7rem;border-radius:100px;
+  letter-spacing:0.05em;
+}
+.float-tag{
+  position:absolute;
+  background:#fff;
+  border-radius:12px;
+  padding:0.6rem 0.9rem;
+  font-size:0.75rem;font-weight:500;
+  color:var(--dark);
+  box-shadow:0 4px 20px rgba(0,0,0,0.1);
+  white-space:nowrap;
+  z-index:10;
+}
+.float-tag .ft-icon{font-size:1rem;margin-right:0.3rem;}
+.ft1{top:10%;right:0;}
+.ft2{bottom:15%;left:0;}
+.ft3{top:55%;right:-5%;}
+
+/* MARQUEE */
+.marquee-wrap{
+  background:var(--dark);
+  padding:1rem 0;
+  overflow:hidden;
+  position:relative;
+}
+.marquee-track{
+  display:flex;gap:2rem;
+  animation:marquee 18s linear infinite;
+  width:max-content;
+}
+.marquee-item{
+  font-family:'Syne',sans-serif;
+  font-size:0.85rem;font-weight:600;
+  letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--bg3);
+  white-space:nowrap;
+  display:flex;align-items:center;gap:2rem;
+}
+.marquee-dot{color:var(--accent);font-size:1.2rem;}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* CATEGORIES */
+.section{padding:6rem 3.5rem;}
+.section-label{
+  font-size:0.72rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:1rem;
+  display:flex;align-items:center;gap:0.7rem;
+}
+.section-label::before{content:'';width:24px;height:2px;background:var(--accent);border-radius:2px;}
+h2{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(2rem,3.5vw,3.2rem);
+  font-weight:800;letter-spacing:-0.02em;
+  line-height:1.1;margin-bottom:1rem;color:var(--dark);
+}
+.section-sub{font-size:1rem;color:var(--text2);max-width:520px;line-height:1.7;margin-bottom:3.5rem;}
+
+.categories-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:1rem;
+}
+.cat-card{
+  background:var(--bg2);
+  border-radius:16px;
+  padding:1.8rem;
+  border:1px solid var(--border2);
+  transition:all 0.25s;
+  cursor:default;
+}
+.cat-card:hover{background:#fff;transform:translateY(-3px);box-shadow:0 8px 32px rgba(0,0,0,0.07);}
+.cat-icon{font-size:2rem;margin-bottom:1rem;display:block;}
+.cat-name{
+  font-family:'Syne',sans-serif;
+  font-size:1rem;font-weight:700;
+  color:var(--dark);margin-bottom:0.4rem;
+}
+.cat-desc{font-size:0.82rem;color:var(--text2);line-height:1.55;}
+.cat-tag{
+  display:inline-block;margin-top:0.8rem;
+  font-size:0.68rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;
+  color:var(--accent);background:rgba(255,77,28,0.09);
+  padding:0.22rem 0.6rem;border-radius:100px;
+}
+
+/* BEFORE/AFTER */
+.ba-section{background:var(--dark);padding:6rem 3.5rem;}
+.ba-section .section-label{color:var(--accent2);}
+.ba-section h2{color:#F7F6F2;}
+.ba-section .section-sub{color:rgba(247,246,242,0.55);}
+.ba-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:1.5rem;
+}
+.ba-card{
+  border-radius:20px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,0.07);
+}
+.ba-card-header{
+  padding:1rem 1.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid rgba(255,255,255,0.06);
+}
+.ba-card.before .ba-card-header{background:#1A1917;}
+.ba-card.after .ba-card-header{background:#1F1208;}
+.ba-tag{
+  font-size:0.68rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;
+  padding:0.25rem 0.7rem;border-radius:100px;
+}
+.ba-card.before .ba-tag{background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.4);}
+.ba-card.after .ba-tag{background:var(--accent);color:#fff;}
+.ba-status{font-size:0.8rem;color:rgba(255,255,255,0.3);}
+.ba-card.after .ba-status{color:var(--accent2);}
+.ba-img{
+  width:100%;aspect-ratio:4/3;
+  display:flex;align-items:center;justify-content:center;
+  font-size:5rem;
+  position:relative;
+}
+.ba-card.before .ba-img{background:linear-gradient(135deg,#1A1917,#252320);}
+.ba-card.after .ba-img{background:linear-gradient(135deg,#1A0D00,#2D1800,#1A0D00);}
+.ba-card.after .ba-img::before{
+  content:'';position:absolute;
+  inset:0;
+  background:radial-gradient(ellipse at 40% 40%,rgba(255,100,30,0.12) 0%,transparent 60%);
+}
+.ba-footer{
+  padding:1.2rem 1.5rem;
+  background:#141412;
+  font-size:0.82rem;line-height:1.6;color:rgba(255,255,255,0.4);
+}
+.ba-card.after .ba-footer{color:rgba(255,255,255,0.7);}
+
+/* PROCESS */
+.process-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1.5rem;margin-top:3rem;
+}
+.process-card{
+  background:#fff;border-radius:20px;
+  padding:2rem;
+  border:1px solid var(--border2);
+  position:relative;overflow:hidden;
+}
+.process-card::after{
+  content:'';position:absolute;
+  bottom:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  transform:scaleX(0);transform-origin:left;
+  transition:transform 0.3s;
+}
+.process-card:hover::after{transform:scaleX(1);}
+.p-num{
+  font-family:'Syne',sans-serif;
+  font-size:3.5rem;font-weight:800;
+  color:var(--bg3);line-height:1;
+  margin-bottom:1.2rem;
+  letter-spacing:-0.04em;
+}
+.p-title{
+  font-family:'Syne',sans-serif;
+  font-size:1.1rem;font-weight:700;
+  color:var(--dark);margin-bottom:0.6rem;
+}
+.p-desc{font-size:0.88rem;color:var(--text2);line-height:1.65;}
+
+/* CTA */
+.cta-section{
+  background:var(--accent);
+  padding:6rem 3.5rem;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:4rem;
+  align-items:center;
+}
+.cta-section h2{color:#fff;font-size:clamp(2rem,3.5vw,3rem);}
+.cta-section p{color:rgba(255,255,255,0.75);font-size:1rem;line-height:1.7;margin-top:1rem;}
+.cta-right{display:flex;flex-direction:column;gap:1rem;align-items:flex-start;}
+.btn-white{
+  background:#fff;color:var(--accent);
+  padding:1rem 2.2rem;border-radius:100px;
+  font-size:0.9rem;font-weight:600;
+  text-decoration:none;display:inline-flex;align-items:center;gap:0.7rem;
+  transition:all 0.25s;
+}
+.btn-white:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,0,0,0.15);}
+.wa-svg{width:18px;height:18px;fill:var(--accent);}
+.cta-note{font-size:0.78rem;color:rgba(255,255,255,0.6);font-weight:400;}
+
+/* FOOTER */
+footer{
+  background:var(--dark);
+  padding:2.5rem 3.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:1rem;
+}
+footer .logo{color:#F7F6F2;}
+footer p{font-size:0.78rem;color:rgba(247,246,242,0.3);}
+footer .phone{color:var(--accent);font-size:0.82rem;font-weight:500;}
+
+@media(max-width:900px){
+  nav{padding:1.2rem 1.5rem;}
+  .hero{grid-template-columns:1fr;padding:8rem 1.5rem 3rem;gap:3rem;}
+  .hero-visual{display:none;}
+  .section{padding:4rem 1.5rem;}
+  .categories-grid{grid-template-columns:1fr 1fr;}
+  .ba-section{padding:4rem 1.5rem;}
+  .ba-grid{grid-template-columns:1fr;}
+  .process-grid{grid-template-columns:1fr;}
+  .cta-section{grid-template-columns:1fr;padding:4rem 1.5rem;}
+  footer{padding:2rem 1.5rem;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Framex<span>Pro</span></div>
+  <div class="nav-links">
+    <a href="#segmentos">Segmentos</a>
+    <a href="#processo">Processo</a>
+    <a href="#contato" class="nav-cta">Falar agora</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-badge"><span class="badge-dot"></span> Inteligência Artificial Aplicada</div>
+    <h1>Fotos comuns.<br>Resultados <span class="highlight">extraordinários.</span></h1>
+    <p class="hero-sub">Transformamos qualquer foto de produto — comida, roupa, joias, móveis — em imagens profissionais de alto impacto usando IA. Sem estúdio, sem refoto, sem custo alto.</p>
+    <div class="hero-actions">
+      <a href="https://wa.me/5567820908000" class="btn-primary">Quero transformar meus produtos</a>
+      <a href="#segmentos" class="btn-ghost">Ver exemplos</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card-stack">
+      <div class="hcard hcard-before">
+        <span class="card-label label-before">Antes</span>
+        <span style="font-size:3.5rem;opacity:0.3;">👕</span>
+      </div>
+      <div class="hcard hcard-after">
+        <span class="card-label label-after">Depois</span>
+        <span style="font-size:3.5rem;opacity:0.65;">🍔</span>
+      </div>
+      <div class="hcard hcard-main">
+        <span class="card-label label-after">Framex Pro</span>
+        <span class="big-emoji">✨</span>
+        <span class="improvement-tag">+3× mais conversão</span>
+      </div>
+      <div class="float-tag ft1"><span class="ft-icon">🚀</span> Entrega em 48h</div>
+      <div class="float-tag ft2"><span class="ft-icon">🤖</span> Powered by AI</div>
+      <div class="float-tag ft3"><span class="ft-icon">💰</span> Mais vendas</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item">Restaurantes <span class="marquee-dot">·</span></div>
+    <div class="marquee-item">Moda & Vestuário <span class="marquee-dot">·</span></div>
+    <div class="marquee-item">Joalheria <span class="marquee-dot">·</span></div>
+    <div class="marquee-item">Confeitaria <span class="marquee-dot">·</span></div>
+    <div class="marquee-item">E-commerce <span class="marquee-dot">·</span></div>
+    <div class="marquee-item">Móveis & Decoração <span class="marquee-dot">·</span></div>
+    <div class="marquee-item">Cosméticos <span class="marquee-dot">·</span></div>
+    <div class="marquee-item">iFood & Rappi <span class="marquee-dot">·</span></div>
+    <div class="marquee-item">Restaurantes <span class="marquee-dot">·</span></div>
+    <div class="marquee-item">Moda & Vestuário <span class="marquee-dot">·</span></div>
+    <div class="marquee-item">Joalheria <span class="marquee-dot">·</span></div>
+    <div class="marquee-item">Confeitaria <span class="marquee-dot">·</span></div>
+    <div class="marquee-item">E-commerce <span class="marquee-dot">·</span></div>
+    <div class="marquee-item">Móveis & Decoração <span class="marquee-dot">·</span></div>
+    <div class="marquee-item">Cosméticos <span class="marquee-dot">·</span></div>
+    <div class="marquee-item">iFood & Rappi <span class="marquee-dot">·</span></div>
+  </div>
+</div>
+
+<!-- SEGMENTS -->
+<section class="section" id="segmentos">
+  <div class="section-label">Para todos os segmentos</div>
+  <h2>Se vende produto,<br>a gente melhora a foto</h2>
+  <p class="section-sub">Não importa o nicho — se tem foto de produto, a Framex Pro consegue transformar. Nossa IA adapta o tratamento visual para cada categoria.</p>
+  <div class="categories-grid">
+    <div class="cat-card">
+      <span class="cat-icon">🍔</span>
+      <div class="cat-name">Alimentação</div>
+      <p class="cat-desc">Cardápios do iFood, Rappi e WhatsApp com fotos que despertam apetite de verdade.</p>
+      <span class="cat-tag">Alta demanda</span>
+    </div>
+    <div class="cat-card">
+      <span class="cat-icon">👗</span>
+      <div class="cat-name">Moda & Vestuário</div>
+      <p class="cat-desc">De tapete de fundo para editorial de moda — com modelos virtuais e cenários profissionais.</p>
+      <span class="cat-tag">Com modelos IA</span>
+    </div>
+    <div class="cat-card">
+      <span class="cat-icon">💍</span>
+      <div class="cat-name">Joias & Acessórios</div>
+      <p class="cat-desc">Detalhes em close, iluminação de destaque e fundo sofisticado para valorizar cada peça.</p>
+      <span class="cat-tag">Alta conversão</span>
+    </div>
+    <div class="cat-card">
+      <span class="cat-icon">🪑</span>
+      <div class="cat-name">Móveis & Decoração</div>
+      <p class="cat-desc">Ambiente criado virtualmente ao redor do produto para mostrar o potencial real do móvel.</p>
+      <span class="cat-tag">Ambientação IA</span>
+    </div>
+    <div class="cat-card">
+      <span class="cat-icon">💄</span>
+      <div class="cat-name">Cosméticos & Beleza</div>
+      <p class="cat-desc">Fotos de produto com fundo limpo, sombras corretas e iluminação que ressalta texturas.</p>
+      <span class="cat-tag">Lifestyle + produto</span>
+    </div>
+    <div class="cat-card">
+      <span class="cat-icon">🎂</span>
+      <div class="cat-name">Confeitaria & Bolos</div>
+      <p class="cat-desc">Seus doces e bolos com apresentação de vitrine de confeitaria francesa.</p>
+      <span class="cat-tag">Muito popular</span>
+    </div>
+    <div class="cat-card">
+      <span class="cat-icon">📦</span>
+      <div class="cat-name">E-commerce Geral</div>
+      <p class="cat-desc">Qualquer produto que você venda online — marketplace, loja própria, Instagram.</p>
+      <span class="cat-tag">Múltiplos canais</span>
+    </div>
+    <div class="cat-card">
+      <span class="cat-icon">🔧</span>
+      <div class="cat-name">E muito mais</div>
+      <p class="cat-desc">Se você tem uma foto e quer uma imagem melhor, a gente resolve. Só perguntar.</p>
+      <span class="cat-tag">Consulte</span>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE AFTER -->
+<section class="ba-section" id="resultados">
+  <div class="section-label">Antes & Depois</div>
+  <h2>Veja a diferença<br>que fazemos</h2>
+  <p class="section-sub">Usamos sua foto original como base e recriamos com elementos visuais que aumentam o apelo e a percepção de qualidade.</p>
+  <div class="ba-grid">
+    <div class="ba-card before">
+      <div class="ba-card-header">
+        <span class="ba-tag">Antes</span>
+        <span class="ba-status">Foto original do cliente</span>
+      </div>
+      <div class="ba-img" style="font-size:5rem;">🛍️</div>
+      <div class="ba-footer">Foto tirada com celular, fundo de tapete, iluminação fraca. O produto existe, mas não convida ao clique.</div>
+    </div>
+    <div class="ba-card after">
+      <div class="ba-card-header">
+        <span class="ba-tag">Depois — Framex Pro</span>
+        <span class="ba-status">✦ Transformado com IA</span>
+      </div>
+      <div class="ba-img" style="font-size:5rem;">🛍️</div>
+      <div class="ba-footer">Mesmo produto. Agora com fundo profissional, iluminação de estúdio e composição que gera desejo e confiança.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section" id="processo">
+  <div class="section-label">Como funciona</div>
+  <h2>Simples assim</h2>
+  <p class="section-sub">Nenhuma complexidade. Do WhatsApp até as fotos prontas em 3 passos.</p>
+  <div class="process-grid">
+    <div class="process-card">
+      <div class="p-num">01</div>
+      <div class="p-title">Você envia as fotos</div>
+      <p class="p-desc">Manda pelo WhatsApp mesmo as fotos que já tem. Pode ser celular, foto caseira — não importa a qualidade inicial.</p>
+    </div>
+    <div class="process-card">
+      <div class="p-num">02</div>
+      <div class="p-title">Transformamos com IA</div>
+      <p class="p-desc">Nossa equipe usa inteligência artificial para recriar cada imagem com iluminação, fundo e composição profissional.</p>
+    </div>
+    <div class="process-card">
+      <div class="p-num">03</div>
+      <div class="p-title">Receba e publique</div>
+      <p class="p-desc">Em até 48h você recebe as imagens prontas para publicar — iFood, loja virtual, Instagram, onde quiser.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contato">
+  <div class="cta-left">
+    <h2>Pronto para ter fotos que realmente vendem?</h2>
+    <p>Avaliamos uma foto sua gratuitamente e mostramos o potencial de transformação — sem compromisso.</p>
+  </div>
+  <div class="cta-right">
+    <a href="https://wa.me/5567820908000" class="btn-white">
+      <svg class="wa-svg" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Falar no WhatsApp agora
+    </a>
+    <span class="cta-note">✓ Avaliação gratuita · ✓ Entrega em 48h · ✓ Sem contrato</span>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">Framex<span style="color:#FF4D1C">Pro</span></div>
+  <p>© 2025 Framex Pro · Transformação visual com Inteligência Artificial</p>
+  <span class="phone">+55 67 8209-0800</span>
+</footer>
+
+</body>
+</html>
